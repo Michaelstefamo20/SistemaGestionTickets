@@ -5,12 +5,16 @@
         <div>
 
             <h3>
+
                 <i class="bi bi-bar-chart-fill"></i>
+
                 Centro de Reportes
+
             </h3>
 
             <p>
-                Descarga la información del sistema en PDF o Excel.
+                Consulta, visualiza y descarga la información
+                actual del sistema en PDF o Excel.
             </p>
 
         </div>
@@ -19,97 +23,204 @@
 
     <div class="report-grid">
 
-        <div class="report-card">
-
-            <i class="bi bi-people-fill"></i>
-
-            <h4>Usuarios</h4>
-
-            <a
-                th:href="@{/admin/reportes/usuarios/pdf}"
-                class="btn btn-danger">
-
-                PDF
-
-            </a>
-
-            <a
-                th:href="@{/admin/reportes/usuarios/excel}"
-                class="btn btn-success">
-
-                Excel
-
-            </a>
-
-        </div>
+        <!-- REPORTE DE USUARIOS -->
 
         <div class="report-card">
 
-            <i class="bi bi-ticket-perforated-fill"></i>
+            <div class="report-icon">
 
-            <h4>Tickets</h4>
+                <i class="bi bi-people-fill"></i>
 
-            <a
-                th:href="@{/admin/reportes/tickets/pdf}"
-                class="btn btn-danger">
-
-                PDF
-
-            </a>
-
-            <a
-                th:href="@{/admin/reportes/tickets/excel}"
-                class="btn btn-success">
-
-                Excel
-
-            </a>
-
-        </div>
-
-        <div class="report-card">
-
-            <i class="bi bi-pc-display"></i>
-
-            <h4>Equipos</h4>
-
-            <a
-                th:href="@{/admin/reportes/equipos/pdf}"
-                class="btn btn-danger">
-
-                PDF
-
-            </a>
-
-            <a
-                th:href="@{/admin/reportes/equipos/excel}"
-                class="btn btn-success">
-
-                Excel
-
-            </a>
-
-        </div>
-        <div class="report-card">
-
-            <i class="bi bi-graph-up-arrow"></i>
+            </div>
 
             <h4>
-                Estadístico y financiero
+                Reporte de usuarios
             </h4>
 
             <p>
-                Tickets, costos, ingresos, utilidad,
-                máximos, mínimos y promedios.
+                Lista de usuarios registrados,
+                roles, estado y datos principales.
             </p>
 
-            <button type="button"
-                    class="btn btn-primary cargar-panel"
-                    data-url="/admin/panel/reportes-estadisticos"
-                    data-title="Reporte estadístico">
+            <div class="report-actions">
 
-                <i class="bi bi-eye-fill"></i>
-                Ver reporte
+                <a
+                    th:href="@{/admin/reportes/usuarios/pdf}"
+                    class="btn btn-danger">
+
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+
+                    PDF
+
+                </a>
+
+                <a
+                    th:href="@{/admin/reportes/usuarios/excel}"
+                    class="btn btn-success">
+
+                    <i class="bi bi-file-earmark-excel-fill"></i>
+
+                    Excel
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- REPORTE DE TICKETS -->
+
+        <div class="report-card">
+
+            <div class="report-icon">
+
+                <i class="bi bi-ticket-perforated-fill"></i>
+
+            </div>
+
+            <h4>
+                Reporte de tickets
+            </h4>
+
+            <p>
+                Solicitudes registradas, estado,
+                prioridad, usuario y técnico asignado.
+            </p>
+
+            <div class="report-actions">
+
+                <a
+                    th:href="@{/admin/reportes/tickets/pdf}"
+                    class="btn btn-danger">
+
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+
+                    PDF
+
+                </a>
+
+                <a
+                    th:href="@{/admin/reportes/tickets/excel}"
+                    class="btn btn-success">
+
+                    <i class="bi bi-file-earmark-excel-fill"></i>
+
+                    Excel
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- REPORTE DE EQUIPOS -->
+
+        <div class="report-card">
+
+            <div class="report-icon">
+
+                <i class="bi bi-pc-display"></i>
+
+            </div>
+
+            <h4>
+                Reporte de equipos
+            </h4>
+
+            <p>
+                Inventario tecnológico,
+                marca, modelo, estado y ubicación.
+            </p>
+
+            <div class="report-actions">
+
+                <a
+                    th:href="@{/admin/reportes/equipos/pdf}"
+                    class="btn btn-danger">
+
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+
+                    PDF
+
+                </a>
+
+                <a
+                    th:href="@{/admin/reportes/equipos/excel}"
+                    class="btn btn-success">
+
+                    <i class="bi bi-file-earmark-excel-fill"></i>
+
+                    Excel
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SEIS REPORTES ESTADÍSTICOS -->
+
+        <div class="report-card report-card-featured">
+
+            <div class="report-icon">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+            </div>
+
+            <h4>
+                Reportes estadísticos
+            </h4>
+
+            <p>
+                Seis gráficos dinámicos con tickets,
+                técnicos, servicios, inventario,
+                ingresos, costos y utilidad.
+            </p>
+
+            <div class="featured-list">
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Tickets por fechas
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Tickets por estado
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Productividad por técnico
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Ingresos, costos y utilidad
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Servicios más solicitados
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Inventario de equipos
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn btn-primary cargar-panel"
+                data-url="/admin/panel/reportes-estadisticos"
+                data-title="Reportes estadísticos">
+
+                <i class="bi bi-bar-chart-line-fill"></i>
+
+                Ver los 6 reportes
 
             </button>
 

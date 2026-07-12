@@ -1,60 +1,91 @@
-<div class="panel-module">
+<div id="panelReportes"
+     class="panel-module"
+     th:attr="data-inicio=${inicio},
+              data-fin=${fin}">
 
     <div class="module-header">
 
         <div>
 
             <h3>
-                <i class="bi bi-graph-up-arrow"></i>
-                Reportes estadísticos y financieros
+                <i class="bi bi-bar-chart-line-fill"></i>
+                Reportes estadísticos
             </h3>
 
             <p>
-                Indicadores, costos, ingresos y utilidad
-                del servicio de soporte.
+                Seis reportes actualizados con los datos
+                registrados en MySQL.
             </p>
+
+        </div>
+
+        <div class="module-actions">
+
+            <a id="btnReportePdf"
+               class="btn btn-danger"
+               target="_blank">
+
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+                PDF
+
+            </a>
+
+            <a id="btnReporteExcel"
+               class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel-fill"></i>
+                Excel
+
+            </a>
+
+            <button type="button"
+                    id="btnActualizarReportes"
+                    class="btn btn-primary">
+
+                <i class="bi bi-arrow-clockwise"></i>
+                Actualizar
+
+            </button>
 
         </div>
 
     </div>
 
-    <form class="row g-3 mb-4"
-          method="get"
-          id="formFiltroReporte">
+    <!-- FILTRO -->
 
-        <div class="col-md-4">
+    <div class="report-filter">
+
+        <div>
 
             <label class="form-label">
                 Fecha inicial
             </label>
 
             <input type="date"
+                   id="reporteFechaInicio"
                    class="form-control"
-                   id="fechaInicioReporte"
-                   th:value="${inicio}"
-                   required>
+                   th:value="${inicio}">
 
         </div>
 
-        <div class="col-md-4">
+        <div>
 
             <label class="form-label">
                 Fecha final
             </label>
 
             <input type="date"
+                   id="reporteFechaFin"
                    class="form-control"
-                   id="fechaFinReporte"
-                   th:value="${fin}"
-                   required>
+                   th:value="${fin}">
 
         </div>
 
-        <div class="col-md-4 d-flex align-items-end">
+        <div class="filter-button-container">
 
             <button type="button"
-                    class="btn btn-primary w-100"
-                    id="filtrarReporte">
+                    id="btnFiltrarReportes"
+                    class="btn btn-dark">
 
                 <i class="bi bi-funnel-fill"></i>
                 Aplicar filtro
@@ -63,269 +94,251 @@
 
         </div>
 
-    </form>
-
-    <div class="module-actions mb-4">
-
-        <a th:href="@{/admin/reportes/estadistico/pdf(
-            inicio=${inicio},
-            fin=${fin}
-        )}"
-           class="btn btn-danger">
-
-            <i class="bi bi-file-earmark-pdf-fill"></i>
-            Descargar PDF
-
-        </a>
-
-        <a th:href="@{/admin/reportes/estadistico/excel(
-            inicio=${inicio},
-            fin=${fin}
-        )}"
-           class="btn btn-success">
-
-            <i class="bi bi-file-earmark-excel-fill"></i>
-            Descargar Excel
-
-        </a>
-
     </div>
 
-    <div class="report-stats-grid">
+    <div id="mensajeReporte"></div>
 
-        <article class="report-stat">
+    <!-- INDICADORES -->
+
+    <div class="report-summary-grid">
+
+        <article class="summary-card">
 
             <span>Total de tickets</span>
 
-            <strong th:text="${resumen.totalTickets}">
+            <strong id="resumenTotalTickets">
                 0
             </strong>
 
         </article>
 
-        <article class="report-stat">
+        <article class="summary-card">
 
             <span>Abiertos</span>
 
-            <strong th:text="${resumen.abiertos}">
+            <strong id="resumenAbiertos">
                 0
             </strong>
 
         </article>
 
-        <article class="report-stat">
+        <article class="summary-card">
 
             <span>En proceso</span>
 
-            <strong th:text="${resumen.enProceso}">
+            <strong id="resumenProceso">
                 0
             </strong>
 
         </article>
 
-        <article class="report-stat">
+        <article class="summary-card">
 
             <span>Resueltos</span>
 
-            <strong th:text="${resumen.resueltos}">
+            <strong id="resumenResueltos">
                 0
             </strong>
 
         </article>
 
-        <article class="report-stat money">
+        <article class="summary-card financial">
 
             <span>Ingresos</span>
 
-            <strong th:text="${'S/ '
-                + #numbers.formatDecimal(
-                    resumen.totalIngresos,
-                    1,
-                    2
-                )}">
+            <strong id="resumenIngresos">
                 S/ 0.00
             </strong>
 
         </article>
 
-        <article class="report-stat money">
-
-            <span>Costos</span>
-
-            <strong th:text="${'S/ '
-                + #numbers.formatDecimal(
-                    resumen.totalCostos,
-                    1,
-                    2
-                )}">
-                S/ 0.00
-            </strong>
-
-        </article>
-
-        <article class="report-stat profit">
+        <article class="summary-card financial">
 
             <span>Utilidad</span>
 
-            <strong th:text="${'S/ '
-                + #numbers.formatDecimal(
-                    resumen.utilidadTotal,
-                    1,
-                    2
-                )}">
+            <strong id="resumenUtilidad">
                 S/ 0.00
             </strong>
 
         </article>
 
-        <article class="report-stat">
+    </div>
 
-            <span>Equipos operativos</span>
+    <!-- LOS SEIS REPORTES -->
 
-            <strong th:text="${resumen.equiposOperativos}">
-                0
-            </strong>
+    <div class="charts-grid">
+
+        <article class="chart-card">
+
+            <h4>1. Tickets por fechas</h4>
+
+            <p>
+                Cantidad de tickets registrados por mes.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="graficoTicketsFechas"></canvas>
+            </div>
+
+        </article>
+
+        <article class="chart-card">
+
+            <h4>2. Tickets por estado</h4>
+
+            <p>
+                Abiertos, asignados, en proceso,
+                resueltos y cerrados.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="graficoEstados"></canvas>
+            </div>
+
+        </article>
+
+        <article class="chart-card">
+
+            <h4>3. Productividad por técnico</h4>
+
+            <p>
+                Tickets asignados y resueltos
+                por cada técnico.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="graficoTecnicos"></canvas>
+            </div>
+
+        </article>
+
+        <article class="chart-card">
+
+            <h4>4. Reporte financiero</h4>
+
+            <p>
+                Comparación de ingresos, costos
+                y utilidad.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="graficoFinanciero"></canvas>
+            </div>
+
+        </article>
+
+        <article class="chart-card">
+
+            <h4>5. Servicios más solicitados</h4>
+
+            <p>
+                Servicios con mayor cantidad
+                de tickets.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="graficoServicios"></canvas>
+            </div>
+
+        </article>
+
+        <article class="chart-card">
+
+            <h4>6. Inventario de equipos</h4>
+
+            <p>
+                Equipos operativos, en mantenimiento
+                e inoperativos.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="graficoEquipos"></canvas>
+            </div>
 
         </article>
 
     </div>
 
-    <div class="financial-summary">
+    <!-- INDICADORES FINANCIEROS -->
+
+    <div class="financial-indicators">
 
         <div>
-
-            <span>Ingreso máximo</span>
-
-            <strong th:text="${'S/ '
-                + #numbers.formatDecimal(
-                    resumen.ingresoMaximo,
-                    1,
-                    2
-                )}">
-            </strong>
-
+            <span>Costo total</span>
+            <strong id="indicadorCostos">S/ 0.00</strong>
         </div>
 
         <div>
-
-            <span>Ingreso mínimo</span>
-
-            <strong th:text="${'S/ '
-                + #numbers.formatDecimal(
-                    resumen.ingresoMinimo,
-                    1,
-                    2
-                )}">
-            </strong>
-
+            <span>Precio máximo</span>
+            <strong id="indicadorMaximo">S/ 0.00</strong>
         </div>
 
         <div>
-
-            <span>Ingreso promedio</span>
-
-            <strong th:text="${'S/ '
-                + #numbers.formatDecimal(
-                    resumen.ingresoPromedio,
-                    1,
-                    2
-                )}">
-            </strong>
-
+            <span>Precio mínimo</span>
+            <strong id="indicadorMinimo">S/ 0.00</strong>
         </div>
 
         <div>
+            <span>Precio promedio</span>
+            <strong id="indicadorPromedio">S/ 0.00</strong>
+        </div>
 
+        <div>
             <span>Registros eliminados</span>
-
-            <strong th:text="${resumen.eliminados}">
-                0
-            </strong>
-
+            <strong id="indicadorEliminados">0</strong>
         </div>
 
     </div>
 
-    <div class="table-responsive mt-4">
+    <!-- TABLA -->
 
-        <table class="table table-bordered table-hover">
+    <div class="report-table-section">
 
-            <thead>
+        <h4>
+            <i class="bi bi-table"></i>
+            Detalle financiero de tickets
+        </h4>
 
-            <tr>
+        <input type="text"
+               id="buscarDetalleReporte"
+               class="form-control mb-3"
+               placeholder="Buscar por código, título, técnico o servicio...">
 
-                <th>Código</th>
-                <th>Título</th>
-                <th>Estado</th>
-                <th>Mano de obra</th>
-                <th>Repuestos</th>
-                <th>Costo total</th>
-                <th>Precio</th>
-                <th>Utilidad</th>
+        <div class="table-responsive">
 
-            </tr>
+            <table class="table table-bordered table-hover"
+                   id="tablaDetalleReportes">
 
-            </thead>
+                <thead>
 
-            <tbody>
+                <tr>
+                    <th>Código</th>
+                    <th>Título</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Técnico</th>
+                    <th>Servicio</th>
+                    <th>Ingreso</th>
+                    <th>Costo</th>
+                    <th>Utilidad</th>
+                </tr>
 
-            <tr th:each="t : ${tickets}">
+                </thead>
 
-                <td th:text="${t.codigo}"></td>
+                <tbody id="cuerpoTablaReportes">
 
-                <td th:text="${t.titulo}"></td>
+                <tr>
+                    <td colspan="9"
+                        class="text-center">
+                        Cargando datos...
+                    </td>
+                </tr>
 
-                <td th:text="${t.estado != null
-                    ? t.estado.nombre
-                    : ''}">
-                </td>
+                </tbody>
 
-                <td th:text="${'S/ '
-                    + #numbers.formatDecimal(
-                        t.costoManoObra,
-                        1,
-                        2
-                    )}">
-                </td>
+            </table>
 
-                <td th:text="${'S/ '
-                    + #numbers.formatDecimal(
-                        t.costoRepuestos,
-                        1,
-                        2
-                    )}">
-                </td>
-
-                <td th:text="${'S/ '
-                    + #numbers.formatDecimal(
-                        t.costoTotal,
-                        1,
-                        2
-                    )}">
-                </td>
-
-                <td th:text="${'S/ '
-                    + #numbers.formatDecimal(
-                        t.precioServicio,
-                        1,
-                        2
-                    )}">
-                </td>
-
-                <td class="fw-bold text-success"
-                    th:text="${'S/ '
-                    + #numbers.formatDecimal(
-                        t.utilidad,
-                        1,
-                        2
-                    )}">
-                </td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
+        </div>
 
     </div>
 

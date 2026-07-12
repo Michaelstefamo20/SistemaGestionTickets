@@ -71,9 +71,9 @@ public class Ticket {
     @JoinColumn(name = "equipo_id")
     private Equipo equipo;
 
-    // ==========================
-    // INFORMACIÓN FINANCIERA
-    // ==========================
+    @ManyToOne
+    @JoinColumn(name = "servicio_id")
+    private Servicio servicio;
 
     @Builder.Default
     @Column(
@@ -110,10 +110,6 @@ public class Ticket {
             nullable = false
     )
     private BigDecimal precioServicio = BigDecimal.ZERO;
-
-    // ==========================
-    // ELIMINACIÓN LÓGICA
-    // ==========================
 
     @Builder.Default
     @Column(nullable = false)
