@@ -1,0 +1,535 @@
+<div class="panel-module">
+
+    <div class="module-header">
+
+        <div>
+
+            <h3>
+
+                <i class="bi bi-ticket-detailed-fill"></i>
+
+                <span th:text="${ticket.id == null
+                    ? 'Registrar ticket'
+                    : 'Editar ticket'}">
+                </span>
+
+            </h3>
+
+            <p>
+                Complete la información técnica y financiera
+                del servicio.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="btn btn-secondary cargar-panel"
+                data-url="/admin/panel/tickets"
+                data-title="Tickets">
+
+            <i class="bi bi-arrow-left"></i>
+            Volver
+
+        </button>
+
+    </div>
+
+    <form class="formulario-ajax"
+          th:action="@{/admin/tickets/guardar}"
+          th:object="${ticket}"
+          method="post"
+          data-return-url="/admin/panel/tickets"
+          data-return-title="Tickets">
+
+        <input type="hidden"
+               th:field="*{id}">
+
+        <input type="hidden"
+               th:field="*{codigo}">
+
+        <input type="hidden"
+               th:field="*{eliminado}">
+
+        <input type="hidden"
+               th:field="*{fechaEliminacion}">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Título
+            </label>
+
+            <input type="text"
+                   class="form-control"
+                   th:field="*{titulo}"
+                   maxlength="150"
+                   required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Descripción
+            </label>
+
+            <textarea class="form-control"
+                      th:field="*{descripcion}"
+                      rows="4"
+                      required>
+            </textarea>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Usuario solicitante
+                </label>
+
+                <select class="form-select"
+                        th:field="*{usuario.id}"
+                        required>
+
+                    <option value="">
+                        Seleccione...
+                    </option>
+
+                    <option th:each="u : ${usuarios}"
+                            th:value="${u.id}"
+                            th:text="${u.nombres
+                                + ' '
+                                + u.apellidos}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Técnico asignado
+                </label>
+
+                <select class="form-select"
+                        th:field="*{tecnico.id}">
+
+                    <option value="">
+                        Sin asignar
+                    </option>
+
+                    <option th:each="u : ${usuarios}"
+                            th:if="${u.rol != null
+                                && (u.rol.nombre == 'TECNICO'
+                                || u.rol.nombre == 'ADMIN')}"
+                            th:value="${u.id}"
+                            th:text="${u.nombres
+                                + ' '
+                                + u.apellidos}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Categoría
+                </label>
+
+                <select class="form-select"
+                        th:field="*{categoria.id}"
+                        required>
+
+                    <option value="">
+                        Seleccione...
+                    </option>
+
+                    <option th:each="c : ${categorias}"
+                            th:value="${c.id}"
+                            th:text="${c.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Prioridad
+                </label>
+
+                <select class="form-select"
+                        th:field="*{prioridad.id}"
+                        required>
+
+                    <option value="">
+                        Seleccione...
+                    </option>
+
+                    <option th:each="p : ${prioridades}"
+                            th:value="${p.id}"
+                            th:text="${p.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Estado
+                </label>
+
+                <select class="form-select"
+                        th:field="*{estado.id}"
+                        required>
+
+                    <option value="">
+                        Seleccione...
+                    </option>
+
+                    <option th:each="e : ${estados}"
+                            th:value="${e.id}"
+                            th:text="${e.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Equipo relacionado
+                </label>
+
+                <select class="form-select"
+                        th:field="*{equipo.id}">
+
+                    <option value="">
+                        Sin equipo
+                    </option>
+
+                    <option th:each="e : ${equipos}"
+                            th:value="${e.id}"
+                            th:text="${e.codigo
+                                + ' - '
+                                + e.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="financial-form-section">
+
+            <div class="financial-form-heading">
+
+                <div>
+
+                    <h5>
+                        <i class="bi bi-cash-stack"></i>
+                        Costos del servicio
+                    </h5>
+
+                    <p>
+                        Registre los costos, el precio cobrado y
+                        las horas empleadas.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Horas trabajadas
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-clock-fill"></i>
+                        </span>
+
+                        <input type="number"
+                               class="form-control"
+                               th:field="*{horasTrabajo}"
+                               min="0"
+                               step="0.01"
+                               value="0">
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Mano de obra
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            S/
+                        </span>
+
+                        <input type="number"
+                               class="form-control"
+                               id="costoManoObra"
+                               th:field="*{costoManoObra}"
+                               min="0"
+                               step="0.01"
+                               value="0">
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Repuestos
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            S/
+                        </span>
+
+                        <input type="number"
+                               class="form-control"
+                               id="costoRepuestos"
+                               th:field="*{costoRepuestos}"
+                               min="0"
+                               step="0.01"
+                               value="0">
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Precio del servicio
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            S/
+                        </span>
+
+                        <input type="number"
+                               class="form-control"
+                               id="precioServicio"
+                               th:field="*{precioServicio}"
+                               min="0"
+                               step="0.01"
+                               value="0">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="financial-preview">
+
+                <div>
+
+                    <span>Costo total</span>
+
+                    <strong id="vistaCostoTotal">
+                        S/ 0.00
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Utilidad estimada</span>
+
+                    <strong id="vistaUtilidad">
+                        S/ 0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+<h5 class="mb-3">
+    <i class="bi bi-cash-stack"></i>
+    Costos del servicio
+</h5>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+
+        <label class="form-label">
+            Horas de trabajo
+        </label>
+
+        <input type="number"
+               class="form-control"
+               th:field="*{horasTrabajo}"
+               min="0"
+               step="0.01">
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <label class="form-label">
+            Mano de obra
+        </label>
+
+        <input type="number"
+               class="form-control"
+               th:field="*{costoManoObra}"
+               min="0"
+               step="0.01">
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <label class="form-label">
+            Costo de repuestos
+        </label>
+
+        <input type="number"
+               class="form-control"
+               th:field="*{costoRepuestos}"
+               min="0"
+               step="0.01">
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <label class="form-label">
+            Precio del servicio
+        </label>
+
+        <input type="number"
+               class="form-control"
+               th:field="*{precioServicio}"
+               min="0"
+               step="0.01">
+
+    </div>
+
+</div>
+
+        <div class="text-end mt-4">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-save-fill"></i>
+                Guardar ticket
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+(function () {
+
+    const manoObra =
+        document.getElementById("costoManoObra");
+
+    const repuestos =
+        document.getElementById("costoRepuestos");
+
+    const precio =
+        document.getElementById("precioServicio");
+
+    const vistaCosto =
+        document.getElementById("vistaCostoTotal");
+
+    const vistaUtilidad =
+        document.getElementById("vistaUtilidad");
+
+    function numero(input) {
+
+        if (!input) {
+            return 0;
+        }
+
+        const valor =
+            parseFloat(input.value);
+
+        return Number.isFinite(valor)
+            ? valor
+            : 0;
+    }
+
+    function actualizarCalculos() {
+
+        const costoTotal =
+            numero(manoObra)
+            + numero(repuestos);
+
+        const utilidad =
+            numero(precio)
+            - costoTotal;
+
+        vistaCosto.textContent =
+            "S/ " + costoTotal.toFixed(2);
+
+        vistaUtilidad.textContent =
+            "S/ " + utilidad.toFixed(2);
+
+        vistaUtilidad.className =
+            utilidad >= 0
+                ? "text-success"
+                : "text-danger";
+    }
+
+    [manoObra, repuestos, precio]
+        .forEach(input => {
+
+            if (input) {
+                input.addEventListener(
+                    "input",
+                    actualizarCalculos
+                );
+            }
+        });
+
+    actualizarCalculos();
+
+})();
+
+</script>

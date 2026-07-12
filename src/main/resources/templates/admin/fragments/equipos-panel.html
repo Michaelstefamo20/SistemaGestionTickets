@@ -1,0 +1,139 @@
+<div class="panel-module">
+
+    <div class="module-header">
+
+        <div>
+
+            <h3>
+                <i class="bi bi-pc-display"></i>
+                Gestión de Equipos
+            </h3>
+
+            <p>
+                Consulta y administra el inventario tecnológico.
+            </p>
+
+        </div>
+
+        <div class="module-actions">
+
+            <a th:href="@{/admin/reportes/equipos/pdf}"
+               class="btn btn-danger">
+
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+                PDF
+
+            </a>
+
+            <a th:href="@{/admin/reportes/equipos/excel}"
+               class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel-fill"></i>
+                Excel
+
+            </a>
+
+            <button type="button"
+                    class="btn btn-primary cargar-panel"
+                    data-url="/admin/panel/equipos/nuevo"
+                    data-title="Nuevo equipo">
+
+                <i class="bi bi-plus-circle-fill"></i>
+                Nuevo equipo
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <input type="text"
+           class="form-control mb-3"
+           placeholder="Buscar equipo..."
+           data-table-search="#tablaPanelEquipos">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover table-bordered"
+               id="tablaPanelEquipos">
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Serie</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+                <th>Acciones</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="e : ${equipos}">
+
+                <td th:text="${e.id}"></td>
+                <td th:text="${e.codigo}"></td>
+                <td th:text="${e.nombre}"></td>
+                <td th:text="${e.marca}"></td>
+                <td th:text="${e.modelo}"></td>
+                <td th:text="${e.serie}"></td>
+
+                <td>
+
+                    <span class="badge bg-success"
+                          th:text="${e.estado}">
+                    </span>
+
+                </td>
+
+                <td th:text="${e.ubicacion}"></td>
+
+                <td>
+
+                    <button type="button"
+                            class="btn btn-warning btn-sm cargar-panel"
+                            th:attr="data-url=@{/admin/panel/equipos/editar/{id}(id=${e.id})}"
+                            data-title="Editar equipo">
+
+                        <i class="bi bi-pencil-fill"></i>
+
+                    </button>
+
+                    <a th:href="@{/admin/equipos/eliminar/{id}(id=${e.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Desea eliminar este equipo?')">
+
+                        <i class="bi bi-trash-fill"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(equipos)}">
+
+                <td colspan="9"
+                    class="text-center text-muted py-4">
+
+                    No existen equipos registrados.
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

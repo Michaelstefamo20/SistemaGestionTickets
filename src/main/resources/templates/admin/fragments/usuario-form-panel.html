@@ -1,0 +1,197 @@
+<div class="panel-module">
+
+    <div class="module-header">
+
+        <div>
+
+            <h3>
+
+                <i class="bi bi-person-gear"></i>
+
+                <span th:text="${usuario.id == null
+                    ? 'Registrar usuario'
+                    : 'Editar usuario'}">
+                </span>
+
+            </h3>
+
+            <p>
+                Complete la información del usuario.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="btn btn-secondary cargar-panel"
+                data-url="/admin/panel/usuarios"
+                data-title="Usuarios">
+
+            <i class="bi bi-arrow-left"></i>
+            Volver
+
+        </button>
+
+    </div>
+
+    <form class="formulario-ajax"
+          th:action="@{/admin/usuarios/guardar}"
+          th:object="${usuario}"
+          method="post"
+          data-return-url="/admin/panel/usuarios"
+          data-return-title="Usuarios">
+
+        <input type="hidden"
+               th:field="*{id}">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">Nombres</label>
+
+                <input type="text"
+                       class="form-control"
+                       th:field="*{nombres}"
+                       required>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">Apellidos</label>
+
+                <input type="text"
+                       class="form-control"
+                       th:field="*{apellidos}"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">Correo</label>
+
+                <input type="email"
+                       class="form-control"
+                       th:field="*{correo}"
+                       required>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">Teléfono</label>
+
+                <input type="text"
+                       class="form-control"
+                       th:field="*{telefono}"
+                       maxlength="9"
+                       pattern="[0-9]{9}">
+
+            </div>
+
+        </div>
+
+        <div class="mb-3"
+             th:if="${usuario.id == null}">
+
+            <label class="form-label">
+                Contraseña inicial
+            </label>
+
+            <input type="password"
+                   class="form-control"
+                   th:field="*{password}"
+                   required>
+
+        </div>
+
+        <!-- Conserva la contraseña cuando se edita -->
+
+        <input th:if="${usuario.id != null}"
+               type="hidden"
+               th:field="*{password}">
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Rol</label>
+
+                <select class="form-select"
+                        th:field="*{rol.id}"
+                        required>
+
+                    <option value="">
+                        Seleccione...
+                    </option>
+
+                    <option th:each="r : ${roles}"
+                            th:value="${r.id}"
+                            th:text="${r.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Área</label>
+
+                <select class="form-select"
+                        th:field="*{area.id}">
+
+                    <option value="">
+                        Sin área
+                    </option>
+
+                    <option th:each="a : ${areas}"
+                            th:value="${a.id}"
+                            th:text="${a.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">Estado</label>
+
+                <select class="form-select"
+                        th:field="*{estado}">
+
+                    <option th:value="true">
+                        Activo
+                    </option>
+
+                    <option th:value="false">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="text-end">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-save-fill"></i>
+                Guardar usuario
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

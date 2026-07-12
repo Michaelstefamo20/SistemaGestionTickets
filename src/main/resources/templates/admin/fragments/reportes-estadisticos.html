@@ -1,0 +1,332 @@
+<div class="panel-module">
+
+    <div class="module-header">
+
+        <div>
+
+            <h3>
+                <i class="bi bi-graph-up-arrow"></i>
+                Reportes estadísticos y financieros
+            </h3>
+
+            <p>
+                Indicadores, costos, ingresos y utilidad
+                del servicio de soporte.
+            </p>
+
+        </div>
+
+    </div>
+
+    <form class="row g-3 mb-4"
+          method="get"
+          id="formFiltroReporte">
+
+        <div class="col-md-4">
+
+            <label class="form-label">
+                Fecha inicial
+            </label>
+
+            <input type="date"
+                   class="form-control"
+                   id="fechaInicioReporte"
+                   th:value="${inicio}"
+                   required>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label class="form-label">
+                Fecha final
+            </label>
+
+            <input type="date"
+                   class="form-control"
+                   id="fechaFinReporte"
+                   th:value="${fin}"
+                   required>
+
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+
+            <button type="button"
+                    class="btn btn-primary w-100"
+                    id="filtrarReporte">
+
+                <i class="bi bi-funnel-fill"></i>
+                Aplicar filtro
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="module-actions mb-4">
+
+        <a th:href="@{/admin/reportes/estadistico/pdf(
+            inicio=${inicio},
+            fin=${fin}
+        )}"
+           class="btn btn-danger">
+
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+            Descargar PDF
+
+        </a>
+
+        <a th:href="@{/admin/reportes/estadistico/excel(
+            inicio=${inicio},
+            fin=${fin}
+        )}"
+           class="btn btn-success">
+
+            <i class="bi bi-file-earmark-excel-fill"></i>
+            Descargar Excel
+
+        </a>
+
+    </div>
+
+    <div class="report-stats-grid">
+
+        <article class="report-stat">
+
+            <span>Total de tickets</span>
+
+            <strong th:text="${resumen.totalTickets}">
+                0
+            </strong>
+
+        </article>
+
+        <article class="report-stat">
+
+            <span>Abiertos</span>
+
+            <strong th:text="${resumen.abiertos}">
+                0
+            </strong>
+
+        </article>
+
+        <article class="report-stat">
+
+            <span>En proceso</span>
+
+            <strong th:text="${resumen.enProceso}">
+                0
+            </strong>
+
+        </article>
+
+        <article class="report-stat">
+
+            <span>Resueltos</span>
+
+            <strong th:text="${resumen.resueltos}">
+                0
+            </strong>
+
+        </article>
+
+        <article class="report-stat money">
+
+            <span>Ingresos</span>
+
+            <strong th:text="${'S/ '
+                + #numbers.formatDecimal(
+                    resumen.totalIngresos,
+                    1,
+                    2
+                )}">
+                S/ 0.00
+            </strong>
+
+        </article>
+
+        <article class="report-stat money">
+
+            <span>Costos</span>
+
+            <strong th:text="${'S/ '
+                + #numbers.formatDecimal(
+                    resumen.totalCostos,
+                    1,
+                    2
+                )}">
+                S/ 0.00
+            </strong>
+
+        </article>
+
+        <article class="report-stat profit">
+
+            <span>Utilidad</span>
+
+            <strong th:text="${'S/ '
+                + #numbers.formatDecimal(
+                    resumen.utilidadTotal,
+                    1,
+                    2
+                )}">
+                S/ 0.00
+            </strong>
+
+        </article>
+
+        <article class="report-stat">
+
+            <span>Equipos operativos</span>
+
+            <strong th:text="${resumen.equiposOperativos}">
+                0
+            </strong>
+
+        </article>
+
+    </div>
+
+    <div class="financial-summary">
+
+        <div>
+
+            <span>Ingreso máximo</span>
+
+            <strong th:text="${'S/ '
+                + #numbers.formatDecimal(
+                    resumen.ingresoMaximo,
+                    1,
+                    2
+                )}">
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Ingreso mínimo</span>
+
+            <strong th:text="${'S/ '
+                + #numbers.formatDecimal(
+                    resumen.ingresoMinimo,
+                    1,
+                    2
+                )}">
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Ingreso promedio</span>
+
+            <strong th:text="${'S/ '
+                + #numbers.formatDecimal(
+                    resumen.ingresoPromedio,
+                    1,
+                    2
+                )}">
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Registros eliminados</span>
+
+            <strong th:text="${resumen.eliminados}">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive mt-4">
+
+        <table class="table table-bordered table-hover">
+
+            <thead>
+
+            <tr>
+
+                <th>Código</th>
+                <th>Título</th>
+                <th>Estado</th>
+                <th>Mano de obra</th>
+                <th>Repuestos</th>
+                <th>Costo total</th>
+                <th>Precio</th>
+                <th>Utilidad</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="t : ${tickets}">
+
+                <td th:text="${t.codigo}"></td>
+
+                <td th:text="${t.titulo}"></td>
+
+                <td th:text="${t.estado != null
+                    ? t.estado.nombre
+                    : ''}">
+                </td>
+
+                <td th:text="${'S/ '
+                    + #numbers.formatDecimal(
+                        t.costoManoObra,
+                        1,
+                        2
+                    )}">
+                </td>
+
+                <td th:text="${'S/ '
+                    + #numbers.formatDecimal(
+                        t.costoRepuestos,
+                        1,
+                        2
+                    )}">
+                </td>
+
+                <td th:text="${'S/ '
+                    + #numbers.formatDecimal(
+                        t.costoTotal,
+                        1,
+                        2
+                    )}">
+                </td>
+
+                <td th:text="${'S/ '
+                    + #numbers.formatDecimal(
+                        t.precioServicio,
+                        1,
+                        2
+                    )}">
+                </td>
+
+                <td class="fw-bold text-success"
+                    th:text="${'S/ '
+                    + #numbers.formatDecimal(
+                        t.utilidad,
+                        1,
+                        2
+                    )}">
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

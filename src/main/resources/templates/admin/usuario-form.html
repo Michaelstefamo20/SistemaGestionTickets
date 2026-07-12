@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Registrar Usuario</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+h2{
+    color:#0f2747;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+}
+
+button{
+    background:#0f2747;
+    color:white;
+    border:none;
+    padding:12px;
+    width:100%;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#163a68;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Registrar Usuario</h2>
+
+<form th:action="@{/admin/usuarios/guardar}" 
+      th:object="${usuario}" 
+      method="post">
+
+    <label>Nombres</label>
+    <input type="text" th:field="*{nombres}" required>
+
+    <label>Apellidos</label>
+    <input type="text" th:field="*{apellidos}" required>
+
+    <label>Correo</label>
+    <input type="email" th:field="*{correo}" required>
+
+    <label>Contraseña</label>
+    <input type="password" th:field="*{password}" required>
+
+    <label>Teléfono</label>
+    <input type="text" th:field="*{telefono}">
+
+    <label>Rol</label>
+    <select name="rol.id" required>
+
+        <option value="">
+            Seleccione Rol
+        </option>
+
+        <option th:each="r : ${roles}"
+                th:value="${r.id}"
+                th:text="${r.nombre}">
+        </option>
+
+    </select>
+
+    <label>Área</label>
+    <select name="area.id" required>
+
+        <option value="">
+            Seleccione Área
+        </option>
+
+        <option th:each="a : ${areas}"
+                th:value="${a.id}"
+                th:text="${a.nombre}">
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Guardar Usuario
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>

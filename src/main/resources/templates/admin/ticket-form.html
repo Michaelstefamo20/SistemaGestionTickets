@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Nuevo Ticket</title>
+</head>
+
+<body>
+
+<h1>Registrar Ticket</h1>
+
+<form th:action="@{/admin/tickets/guardar}"
+      th:object="${ticket}"
+      method="post">
+
+    <label>Código</label>
+    <input type="text" th:field="*{codigo}">
+    <br><br>
+
+    <label>Título</label>
+    <input type="text" th:field="*{titulo}">
+    <br><br>
+
+    <label>Descripción</label>
+    <textarea th:field="*{descripcion}"></textarea>
+    <br><br>
+
+    <label>Usuario</label>
+
+    <select name="usuario.id">
+
+        <option value="">Seleccione</option>
+
+        <option th:each="u : ${usuarios}"
+                th:value="${u.id}"
+                th:text="${u.nombres}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Categoría</label>
+
+    <select name="categoria.id">
+
+        <option value="">Seleccione</option>
+
+        <option th:each="c : ${categorias}"
+                th:value="${c.id}"
+                th:text="${c.nombre}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Prioridad</label>
+
+    <select name="prioridad.id">
+
+        <option value="">Seleccione</option>
+
+        <option th:each="p : ${prioridades}"
+                th:value="${p.id}"
+                th:text="${p.nombre}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Estado</label>
+
+    <select name="estado.id">
+
+        <option value="">Seleccione</option>
+
+        <option th:each="e : ${estados}"
+                th:value="${e.id}"
+                th:text="${e.nombre}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Guardar Ticket
+    </button>
+
+</form>
+
+</body>
+</html>

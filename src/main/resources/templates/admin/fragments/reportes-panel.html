@@ -1,0 +1,120 @@
+<div class="panel-module">
+
+    <div class="module-header">
+
+        <div>
+
+            <h3>
+                <i class="bi bi-bar-chart-fill"></i>
+                Centro de Reportes
+            </h3>
+
+            <p>
+                Descarga la información del sistema en PDF o Excel.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="report-grid">
+
+        <div class="report-card">
+
+            <i class="bi bi-people-fill"></i>
+
+            <h4>Usuarios</h4>
+
+            <a
+                th:href="@{/admin/reportes/usuarios/pdf}"
+                class="btn btn-danger">
+
+                PDF
+
+            </a>
+
+            <a
+                th:href="@{/admin/reportes/usuarios/excel}"
+                class="btn btn-success">
+
+                Excel
+
+            </a>
+
+        </div>
+
+        <div class="report-card">
+
+            <i class="bi bi-ticket-perforated-fill"></i>
+
+            <h4>Tickets</h4>
+
+            <a
+                th:href="@{/admin/reportes/tickets/pdf}"
+                class="btn btn-danger">
+
+                PDF
+
+            </a>
+
+            <a
+                th:href="@{/admin/reportes/tickets/excel}"
+                class="btn btn-success">
+
+                Excel
+
+            </a>
+
+        </div>
+
+        <div class="report-card">
+
+            <i class="bi bi-pc-display"></i>
+
+            <h4>Equipos</h4>
+
+            <a
+                th:href="@{/admin/reportes/equipos/pdf}"
+                class="btn btn-danger">
+
+                PDF
+
+            </a>
+
+            <a
+                th:href="@{/admin/reportes/equipos/excel}"
+                class="btn btn-success">
+
+                Excel
+
+            </a>
+
+        </div>
+        <div class="report-card">
+
+            <i class="bi bi-graph-up-arrow"></i>
+
+            <h4>
+                Estadístico y financiero
+            </h4>
+
+            <p>
+                Tickets, costos, ingresos, utilidad,
+                máximos, mínimos y promedios.
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary cargar-panel"
+                    data-url="/admin/panel/reportes-estadisticos"
+                    data-title="Reporte estadístico">
+
+                <i class="bi bi-eye-fill"></i>
+                Ver reporte
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,152 @@
+<div class="panel-module">
+
+    <div class="module-header">
+
+        <div>
+
+            <h3>
+                <i class="bi bi-ticket-perforated-fill"></i>
+                Gestión de Tickets
+            </h3>
+
+            <p>
+                Consulta y administra las solicitudes de soporte.
+            </p>
+
+        </div>
+
+        <div class="module-actions">
+
+            <a th:href="@{/admin/reportes/tickets/pdf}"
+               class="btn btn-danger">
+
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+                PDF
+
+            </a>
+
+            <a th:href="@{/admin/reportes/tickets/excel}"
+               class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel-fill"></i>
+                Excel
+
+            </a>
+
+            <button type="button"
+                    class="btn btn-primary cargar-panel"
+                    data-url="/admin/panel/tickets/nuevo"
+                    data-title="Nuevo ticket">
+
+                <i class="bi bi-plus-circle-fill"></i>
+                Nuevo ticket
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <input type="text"
+           class="form-control mb-3"
+           placeholder="Buscar ticket..."
+           data-table-search="#tablaPanelTickets">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover table-bordered"
+               id="tablaPanelTickets">
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Usuario</th>
+                <th>Técnico</th>
+                <th>Prioridad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="t : ${tickets}">
+
+                <td th:text="${t.id}"></td>
+
+                <td th:text="${t.codigo}"></td>
+
+                <td th:text="${t.titulo}"></td>
+
+                <td th:text="${t.usuario != null
+                    ? t.usuario.nombres
+                    : 'Sin usuario'}">
+                </td>
+
+                <td th:text="${t.tecnico != null
+                    ? t.tecnico.nombres
+                    : 'Sin asignar'}">
+                </td>
+
+                <td th:text="${t.prioridad != null
+                    ? t.prioridad.nombre
+                    : 'Sin prioridad'}">
+                </td>
+
+                <td>
+
+                    <span class="badge bg-primary"
+                          th:text="${t.estado != null
+                          ? t.estado.nombre
+                          : 'Sin estado'}">
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button type="button"
+                            class="btn btn-warning btn-sm cargar-panel"
+                            th:attr="data-url=@{/admin/panel/tickets/editar/{id}(id=${t.id})}"
+                            data-title="Editar ticket">
+
+                        <i class="bi bi-pencil-fill"></i>
+
+                    </button>
+
+                    <a th:href="@{/admin/tickets/eliminar/{id}(id=${t.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Desea eliminar este ticket?')">
+
+                        <i class="bi bi-trash-fill"></i>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(tickets)}">
+
+                <td colspan="8"
+                    class="text-center text-muted py-4">
+
+                    No existen tickets registrados.
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

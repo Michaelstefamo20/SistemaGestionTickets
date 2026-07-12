@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Gestión de Equipos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body style="background:#f4f6f9;">
+
+<div class="container mt-4">
+<div class="card shadow border-0 rounded-4">
+<div class="card-body">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2 style="color:#0f2747;">
+<i class="bi bi-pc-display"></i> Gestión de Equipos
+</h2>
+
+<div>
+<a th:href="@{/dashboard}" class="btn btn-secondary">
+<i class="bi bi-house-door-fill"></i> Dashboard
+</a>
+
+<a th:href="@{/admin/equipos/nuevo}" class="btn btn-success">
+<i class="bi bi-plus-circle-fill"></i> Nuevo Equipo
+</a>
+</div>
+</div>
+
+<input type="text" id="buscar" class="form-control mb-3"
+placeholder="Buscar equipo por código, nombre, marca o ubicación...">
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover" id="tablaEquipos">
+<thead>
+<tr>
+<th style="background:#0f2747;color:white;">ID</th>
+<th style="background:#0f2747;color:white;">Código</th>
+<th style="background:#0f2747;color:white;">Nombre</th>
+<th style="background:#0f2747;color:white;">Marca</th>
+<th style="background:#0f2747;color:white;">Modelo</th>
+<th style="background:#0f2747;color:white;">Serie</th>
+<th style="background:#0f2747;color:white;">Estado</th>
+<th style="background:#0f2747;color:white;">Ubicación</th>
+<th style="background:#0f2747;color:white;">Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="e : ${equipos}">
+<td th:text="${e.id}"></td>
+<td th:text="${e.codigo}"></td>
+<td th:text="${e.nombre}"></td>
+<td th:text="${e.marca}"></td>
+<td th:text="${e.modelo}"></td>
+<td th:text="${e.serie}"></td>
+<td>
+<span class="badge bg-primary" th:text="${e.estado}"></span>
+</td>
+<td th:text="${e.ubicacion}"></td>
+<td>
+<a th:href="@{/admin/equipos/editar/{id}(id=${e.id})}" class="btn btn-warning btn-sm">
+<i class="bi bi-pencil-fill"></i>
+</a>
+
+<a th:href="@{/admin/equipos/eliminar/{id}(id=${e.id})}" 
+class="btn btn-danger btn-sm"
+onclick="return confirm('¿Desea eliminar este equipo?')">
+<i class="bi bi-trash-fill"></i>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+const buscar = document.getElementById("buscar");
+buscar.addEventListener("keyup", function(){
+    let texto = this.value.toLowerCase();
+    let filas = document.querySelectorAll("#tablaEquipos tbody tr");
+    filas.forEach(fila => {
+        fila.style.display = fila.innerText.toLowerCase().includes(texto) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
