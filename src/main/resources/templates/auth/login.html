@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Tickets</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/login.css}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="left-panel">
+
+        <img th:src="@{/img/logo.jpg}"
+             class="logo"
+             alt="Logo Gestión de Tickets">
+
+        <h1>Gestión de Tickets</h1>
+
+        <p>Sistema de Soporte Tecnológico</p>
+
+    </div>
+
+    <div class="right-panel">
+
+        <div class="card-login">
+
+            <h2>Bienvenido</h2>
+
+            <div class="alert alert-danger"
+                 th:if="${param.error}">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                Correo o contraseña incorrectos.
+
+            </div>
+
+            <div class="alert alert-success"
+                 th:if="${success}">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span th:text="${success}"></span>
+
+            </div>
+
+            <div class="alert alert-success"
+                 th:if="${param.logout}">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                Sesión cerrada correctamente.
+
+            </div>
+
+            <form th:action="@{/login}"
+                  method="post">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Correo institucional
+                    </label>
+
+                    <input type="email"
+                           name="username"
+                           class="form-control"
+                           placeholder="correo@institucion.pe"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Contraseña
+                    </label>
+
+                    <div class="input-group">
+
+                        <input type="password"
+                               id="passwordLogin"
+                               name="password"
+                               class="form-control"
+                               placeholder="Ingrese su contraseña"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                id="togglePasswordLogin"
+                                aria-label="Mostrar u ocultar contraseña">
+
+                            <i class="bi bi-eye-fill"
+                               id="iconPasswordLogin">
+                            </i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    <i class="bi bi-box-arrow-in-right"></i>
+
+                    Ingresar
+
+                </button>
+
+            </form>
+
+            <p class="text-center mt-3">
+
+                ¿No tienes cuenta?
+
+                <a th:href="@{/registro}">
+                    Regístrate aquí
+                </a>
+
+            </p>
+
+            <hr>
+
+            <a th:href="@{/registro}"
+               class="btn btn-warning w-100">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+                Crear cuenta
+
+            </a>
+
+            <div class="text-center mt-3">
+
+                <a th:href="@{/recuperar}">
+
+                    <i class="bi bi-key-fill"></i>
+
+                    ¿Olvidaste tu contraseña?
+
+                </a>
+
+            </div>
+
+            <hr>
+
+            <a th:href="@{/login-admin}"
+               class="btn btn-dark w-100">
+
+                <i class="bi bi-shield-lock"></i>
+
+                Acceso Administradores y Técnicos
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function configurarOjo(inputId, botonId, iconoId) {
+
+    const input = document.getElementById(inputId);
+    const boton = document.getElementById(botonId);
+    const icono = document.getElementById(iconoId);
+
+    if (!input || !boton || !icono) {
+        return;
+    }
+
+    boton.addEventListener("click", function () {
+
+        const mostrar = input.type === "password";
+
+        input.type = mostrar ? "text" : "password";
+
+        icono.classList.toggle("bi-eye-fill", !mostrar);
+        icono.classList.toggle("bi-eye-slash-fill", mostrar);
+    });
+}
+
+configurarOjo(
+    "passwordLogin",
+    "togglePasswordLogin",
+    "iconPasswordLogin"
+);
+
+</script>
+
+</body>
+
+</html>

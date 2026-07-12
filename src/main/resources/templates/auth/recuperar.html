@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar contraseña</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(
+                135deg,
+                #0f2747,
+                #1d4f82
+            );
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .recovery-card {
+            width: 100%;
+            max-width: 470px;
+            padding: 35px;
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .28);
+        }
+
+        .logo-recovery {
+            width: 95px;
+            height: 95px;
+            display: block;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        h2 {
+            color: #0f2747;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            margin-bottom: 25px;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        .btn-reset {
+            padding: 12px;
+            border: none;
+            background: #0f2747;
+            font-weight: 700;
+        }
+
+        .btn-reset:hover {
+            background: #173b67;
+        }
+
+        .volver {
+            display: block;
+            margin-top: 20px;
+            color: #0f2747;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+
+        .password-help {
+            display: block;
+            margin-top: 6px;
+            color: #6c757d;
+            font-size: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="recovery-card">
+
+    <img th:src="@{/img/logo.jpg}"
+         class="logo-recovery"
+         alt="Logo Gestión de Tickets">
+
+    <h2>
+
+        <i class="bi bi-key-fill"></i>
+
+        Recuperar contraseña
+
+    </h2>
+
+    <p class="subtitle">
+        Ingresa tu correo y registra una nueva contraseña.
+    </p>
+
+    <div class="alert alert-danger"
+         th:if="${error}">
+
+        <i class="bi bi-exclamation-triangle-fill"></i>
+
+        <span th:text="${error}"></span>
+
+    </div>
+
+    <form th:action="@{/recuperar}"
+          th:object="${recuperacion}"
+          method="post">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Correo registrado
+            </label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-envelope-fill"></i>
+
+                </span>
+
+                <input type="email"
+                       class="form-control"
+                       th:field="*{correo}"
+                       placeholder="correo@institucion.pe"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Nueva contraseña
+            </label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                </span>
+
+                <input type="password"
+                       id="nuevaPassword"
+                       class="form-control"
+                       th:field="*{nuevaPassword}"
+                       required>
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        id="toggleNuevaPassword"
+                        aria-label="Mostrar u ocultar nueva contraseña">
+
+                    <i class="bi bi-eye-fill"
+                       id="iconNuevaPassword">
+                    </i>
+
+                </button>
+
+            </div>
+
+            <small class="password-help">
+                Mínimo 8 caracteres, mayúscula, minúscula,
+                número y símbolo.
+            </small>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Confirmar contraseña
+            </label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+
+                </span>
+
+                <input type="password"
+                       id="confirmarPassword"
+                       class="form-control"
+                       th:field="*{confirmarPassword}"
+                       required>
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        id="toggleConfirmarPassword"
+                        aria-label="Mostrar u ocultar confirmación">
+
+                    <i class="bi bi-eye-fill"
+                       id="iconConfirmarPassword">
+                    </i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary btn-reset w-100">
+
+            <i class="bi bi-arrow-repeat"></i>
+
+            Actualizar contraseña
+
+        </button>
+
+    </form>
+
+    <a th:href="@{/login}"
+       class="volver">
+
+        <i class="bi bi-arrow-left-circle"></i>
+
+        Volver al inicio de sesión
+
+    </a>
+
+</div>
+
+<script>
+
+function configurarOjo(inputId, botonId, iconoId) {
+
+    const input = document.getElementById(inputId);
+    const boton = document.getElementById(botonId);
+    const icono = document.getElementById(iconoId);
+
+    if (!input || !boton || !icono) {
+        return;
+    }
+
+    boton.addEventListener("click", function () {
+
+        const mostrar = input.type === "password";
+
+        input.type = mostrar ? "text" : "password";
+
+        icono.classList.toggle("bi-eye-fill", !mostrar);
+        icono.classList.toggle("bi-eye-slash-fill", mostrar);
+    });
+}
+
+configurarOjo(
+    "nuevaPassword",
+    "toggleNuevaPassword",
+    "iconNuevaPassword"
+);
+
+configurarOjo(
+    "confirmarPassword",
+    "toggleConfirmarPassword",
+    "iconConfirmarPassword"
+);
+
+</script>
+
+</body>
+
+</html>

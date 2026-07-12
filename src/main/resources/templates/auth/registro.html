@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de Usuario</title>
+
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
+
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/registro.css}">
+
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header text-center">
+
+                    <h2>
+
+                        <i class="bi bi-person-plus-fill"></i>
+
+                        Registro de Usuario
+
+                    </h2>
+
+                    <p class="mb-0">
+                        Sistema de Soporte Tecnológico
+                    </p>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="alert alert-danger"
+                         th:if="${error}">
+
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+
+                        <span th:text="${error}"></span>
+
+                    </div>
+
+                    <form th:action="@{/registro}"
+                          th:object="${usuario}"
+                          method="post"
+                          id="formRegistro">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Nombres
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{nombres}"
+                                       minlength="3"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Apellidos
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{apellidos}"
+                                       minlength="3"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Correo institucional
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   th:field="*{correo}"
+                                   placeholder="correo@institucion.pe"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Teléfono
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{telefono}"
+                                   maxlength="9"
+                                   pattern="[0-9]{9}"
+                                   inputmode="numeric"
+                                   placeholder="999999999"
+                                   required>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Contraseña
+                                </label>
+
+                                <div class="input-group">
+
+                                    <input type="password"
+                                           class="form-control"
+                                           id="password"
+                                           th:field="*{password}"
+                                           required>
+
+                                    <button type="button"
+                                            class="btn btn-outline-secondary"
+                                            id="togglePasswordRegistro"
+                                            aria-label="Mostrar u ocultar contraseña">
+
+                                        <i class="bi bi-eye-fill"
+                                           id="iconPasswordRegistro">
+                                        </i>
+
+                                    </button>
+
+                                </div>
+
+                                <small id="seguridad"
+                                       class="form-text">
+                                </small>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Confirmar contraseña
+                                </label>
+
+                                <div class="input-group">
+
+                                    <input type="password"
+                                           class="form-control"
+                                           id="confirmar"
+                                           th:field="*{confirmarPassword}"
+                                           required>
+
+                                    <button type="button"
+                                            class="btn btn-outline-secondary"
+                                            id="toggleConfirmarRegistro"
+                                            aria-label="Mostrar u ocultar confirmación">
+
+                                        <i class="bi bi-eye-fill"
+                                           id="iconConfirmarRegistro">
+                                        </i>
+
+                                    </button>
+
+                                </div>
+
+                                <small id="coincide"
+                                       class="form-text">
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="role-section">
+
+                            <div class="role-section-title">
+
+                                <div>
+
+                                    <h5>
+
+                                        <i class="bi bi-shield-lock-fill"></i>
+
+                                        Tipo de cuenta
+
+                                    </h5>
+
+                                    <p>
+                                        Sin un código válido, la cuenta se
+                                        registrará como usuario normal.
+                                    </p>
+
+                                </div>
+
+                                <span class="badge bg-secondary"
+                                      id="estadoRol">
+
+                                    Usuario normal
+
+                                </span>
+
+                            </div>
+
+                            <input type="hidden"
+                                   id="rolSolicitado"
+                                   th:field="*{rolSolicitado}">
+
+                            <div class="row">
+
+                                <div class="col-md-7 mb-3">
+
+                                    <label class="form-label">
+                                        Código de autorización
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-key-fill"></i>
+
+                                        </span>
+
+                                        <input type="password"
+                                               class="form-control"
+                                               id="codigoAcceso"
+                                               th:field="*{codigoAcceso}"
+                                               placeholder="Solo para técnicos o administradores">
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary"
+                                                id="toggleCodigoRegistro"
+                                                aria-label="Mostrar u ocultar código">
+
+                                            <i class="bi bi-eye-fill"
+                                               id="iconCodigoRegistro">
+                                            </i>
+
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-warning"
+                                                id="validarCodigo">
+
+                                            <i class="bi bi-shield-check"></i>
+
+                                            Validar código
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-5 mb-3">
+
+                                    <label class="form-label">
+                                        Rol autorizado
+                                    </label>
+
+                                    <div class="rol-detectado"
+                                         id="rolDetectado">
+
+                                        <i class="bi bi-person-fill"></i>
+
+                                        <span>USUARIO</span>
+
+                                    </div>
+
+                                    <small class="text-muted"
+                                           id="mensajeRol">
+
+                                        Sin código, la cuenta se registrará
+                                        como usuario normal.
+
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 mt-3">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Crear cuenta
+
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+
+                        <a th:href="@{/login}">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Volver al login
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/registro.js}"></script>
+
+<script>
+
+function configurarOjo(inputId, botonId, iconoId) {
+
+    const input = document.getElementById(inputId);
+    const boton = document.getElementById(botonId);
+    const icono = document.getElementById(iconoId);
+
+    if (!input || !boton || !icono) {
+        return;
+    }
+
+    boton.addEventListener("click", function () {
+
+        const mostrar = input.type === "password";
+
+        input.type = mostrar ? "text" : "password";
+
+        icono.classList.toggle("bi-eye-fill", !mostrar);
+        icono.classList.toggle("bi-eye-slash-fill", mostrar);
+    });
+}
+
+configurarOjo(
+    "password",
+    "togglePasswordRegistro",
+    "iconPasswordRegistro"
+);
+
+configurarOjo(
+    "confirmar",
+    "toggleConfirmarRegistro",
+    "iconConfirmarRegistro"
+);
+
+configurarOjo(
+    "codigoAcceso",
+    "toggleCodigoRegistro",
+    "iconCodigoRegistro"
+);
+
+</script>
+
+</body>
+
+</html>
